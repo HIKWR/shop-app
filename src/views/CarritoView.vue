@@ -15,13 +15,21 @@
     <div v-else>
       <h1>No tienes productos en tu carrito</h1>
     </div>
+    <button @click="logout"> Logout</button>
   </section>
 </template>
 
 <script setup>
 import { useCarritoStore } from '@/stores/carrito'
+import { onMounted } from 'vue'
+import { logout } from '@/services/auth';
 
 const carrito = useCarritoStore()
+
+
+onMounted(async () => {
+  await carrito.getCart()
+})
 </script>
 
 <style scoped lang="sass">

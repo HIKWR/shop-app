@@ -1,16 +1,25 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
+import { guardarProducto, obtenerProductosCarrito } from '@/services/shop'
+import { obtenerUsuario } from '@/services/auth'
 
 export const useCarritoStore = defineStore('carrito', () => {
-  const productosCarrito = ref(JSON.parse(localStorage.getItem('carrito') || '[]'))
-  const total = ref(0)
+  const productosCarrito = ref([])
 
   const addProducto = (producto) => {
-    console.log(producto)
-    productosCarrito.value.push(producto)
-    total.value += Number(producto.price)
-
-    localStorage.setItem('carrito', JSON.stringify(productosCarrito.value))
+    guardarProducto(producto)
   }
-  return { productosCarrito, addProducto, total }
+
+  const getCart = async () => {
+    const user = obtenerUsuario()
+    const response = await obtenerProductosCarrito(user.uid)
+    productosCarrito.value = response.productos ?? []
+  }
+
+  return {
+    productosCarrito,
+    getCart,
+    addProducto
+  }
 })
+

@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import axios from 'axios'
 
+
 const api_url = 'https://dummyjson.com/products'
 
 export const useShopStore = defineStore('shop', () => {
